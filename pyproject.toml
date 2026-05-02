@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ikpu"
+version = "0.1.0"
+description = "IKPU/MXIK product classifier for Uzbekistan tax codes"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "Kudrat Alimov", email = "alimov.kolya@gmail.com"},
+]
+keywords = ["ikpu", "mxik", "uzbekistan", "tax", "classifier", "tfidf"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "scikit-learn>=1.3",
+    "numpy>=1.24",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+server = [
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+ikpu-server = "ikpu.api:main"
+ikpu-update = "ikpu.updater:main"
+
+[project.urls]
+Homepage = "https://github.com/kudrat-uz/ikpu"
+Repository = "https://github.com/kudrat-uz/ikpu"
+Issues = "https://github.com/kudrat-uz/ikpu/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
